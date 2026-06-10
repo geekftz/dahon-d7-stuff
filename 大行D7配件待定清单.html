@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大行D7配件精选 — 待定清单</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: #f5f0eb;
+    color: #3a3a3a;
+    line-height: 1.8;
+  }
+  .cover {
+    background: linear-gradient(135deg, #556B2F 0%, #6B8E23 40%, #8FBC8F 80%, #D2B48C 100%);
+    padding: 60px 40px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '🚲';
+    font-size: 180px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.06;
+  }
+  .cover h1 { font-size: 36px; font-weight: 700; text-shadow: 1px 1px 3px rgba(0,0,0,0.3); }
+  .cover .sub { font-size: 16px; opacity: 0.9; margin-top: 8px; }
+  .cover .tag { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 14px; border-radius: 20px; font-size: 13px; margin-top: 14px; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
+
+  .section {
+    background: white;
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+  }
+
+  .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+  .sec-icon { font-size: 30px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #f0ebe5; border-radius: 10px; flex-shrink: 0; }
+  .sec-head h2 { font-size: 20px; color: #556B2F; }
+  .sec-need { font-size: 13px; color: #999; padding-left: 56px; margin-bottom: 16px; }
+
+  .card {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 3px 12px rgba(85,107,47,0.08); }
+  .card.pick { border: 2px solid #8FBC8F; background: #fcfef9; }
+  .card .badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 16px; margin-bottom: 6px; font-weight: 500; color: white; }
+  .badge.gold { background: #8B7355; }
+  .badge.green { background: #6B8E23; }
+  .badge.red { background: #CD5C5C; }
+
+  .card-name { font-size: 16px; font-weight: 700; color: #3a3a3a; }
+  .card-price { font-size: 18px; font-weight: 700; color: #B8860B; margin: 4px 0; }
+  .card-price span { font-size: 12px; color: #aaa; font-weight: 400; }
+
+  .card-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; }
+  .card-col { flex: 1; min-width: 180px; font-size: 13px; line-height: 1.9; }
+  .card-col h4 { font-size: 12px; margin-bottom: 2px; }
+  .card-col.pro h4 { color: #6B8E23; }
+  .card-col.con h4 { color: #CD5C5C; }
+  .card-col li { list-style: none; padding-left: 18px; position: relative; }
+  .card-col.pro li::before { content: '✅'; position: absolute; left: 0; font-size: 10px; }
+  .card-col.con li::before { content: '⚠️'; position: absolute; left: 0; font-size: 10px; }
+
+  .buy { display: inline-block; color: #8B7355; font-size: 12px; text-decoration: none; border: 1px solid #D2B48C; padding: 3px 12px; border-radius: 14px; margin-top: 8px; margin-right: 6px; transition: all 0.2s; }
+  .buy:hover { background: #8B7355; color: white; }
+
+  .tip {
+    background: linear-gradient(135deg, #f5f0eb, #f0ebe5);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: #556B2F;
+    line-height: 1.9;
+  }
+  .tip strong { color: #556B2F; }
+
+  .summary {
+    background: white;
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+  }
+  .summary table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .summary th { background: #556B2F; color: white; padding: 10px; text-align: left; font-weight: 500; }
+  .summary th:first-child { border-radius: 8px 0 0 0; }
+  .summary th:last-child { border-radius: 0 8px 0 0; }
+  .summary td { padding: 9px 10px; border-bottom: 1px solid #f0ebe5; }
+  .summary tr:last-child td { border-bottom: none; }
+  .summary tr:hover { background: #fcfef9; }
+  .summary .total td { font-weight: 700; background: #f5f0eb; color: #556B2F; font-size: 14px; }
+
+  .palette { display: flex; justify-content: center; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+  .swatch { text-align: center; }
+  .swatch .box { width: 50px; height: 50px; border-radius: 10px; margin: 0 auto 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  .swatch .lbl { font-size: 11px; color: #888; }
+
+  .note { font-size: 11px; color: #bbb; text-align: center; margin-top: 30px; padding: 16px; }
+
+  @media (max-width: 600px) {
+    .cover h1 { font-size: 24px; }
+    .section { padding: 18px; }
+    .card-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>🚲 大行D7配件精选</h1>
+  <div class="sub">Boardwalk D7 · 橄榄绿 · 女友复古版 · 待定清单</div>
+  <div class="tag">🔒 车锁 · 🥤 水壶架 · 👜 车前包 · 🪖 头盔 · 💡 前灯</div>
+</div>
+
+<div class="container">
+
+<!-- ===== 1. 车锁 ===== -->
+<div class="section">
+  <div class="sec-head">
+    <div class="sec-icon">🔒</div>
+    <h2>1. 车锁</h2>
+  </div>
+  <div class="sec-need">需求：抗液压剪 · 硅胶外层 · 够长可绑柱子（树/围栏） · 可爱</div>
+
+  <div class="card pick">
+    <div class="badge gold">⭐ 最佳组合 — 双锁方案</div>
+    <div class="card-name">洛克兄弟 硅胶U型锁 + 大行5位密码钢缆锁</div>
+    <div class="card-price">¥64.5 + ¥35 = 约¥100 <span>双锁组合</span></div>
+    <div class="card-row">
+      <div class="card-col pro">
+        <h4>优点</h4>
+        <ul>
+          <li>U型锁：抗液压剪✅ 硅胶外层✅ 可爱✅</li>
+          <li>钢缆锁：够长绑柱子✅ 银色✅ 密码方便✅</li>
+          <li>双锁策略：大幅增加小偷作案时间</li>
+          <li>总花费仅约¥100，性价比极高</li>
+        </ul>
+      </div>
+      <div class="card-col con">
+        <h4>缺点</h4>
+        <ul>
+          <li>需要带两把锁，稍重</li>
+          <li>钢缆锁部分不抗液压剪</li>
+          <li>U型锁长度有限，需配合钢缆锁绑柱子</li>
+        </ul>
+      </div>
+    </div>
+    <a class="buy" href="https://s.taobao.com/search?q=%E6%B4%9B%E5%85%8B%E5%85%84%E5%BC%9F+%E7%A1%85%E8%83%B6U%E5%9E%8B%E9%94%81+%E6%8A%97%E6%B6%B2%E5%8E%8B%E5%89%AA" target="_blank">🛒 淘宝搜 洛克兄弟硅胶U型锁</a>
+    <a class="buy" href="https://s.taobao.com/search?q=%E5%A4%A7%E8%A1%8C+DAHON+%E5%AF%86%E7%A0%81%E9%94%81+%E9%92%A2%E7%BC%86+%E9%93%B6%E8%89%B2" target="_blank">🛒 淘宝搜 大行密码钢缆锁</a>
+  </div>
+
+  <div class="card">
+    <div class="card-name">立兆 LIQUAN 四节折叠锁（抗16吨液压剪）</div>
+    <div class="card-price">¥450+ <span>台湾品牌，真正抗液压剪</span></div>
+    <div class="card-row">
+      <div class="card-col pro">
+        <h4>优点</h4>
+        <ul>
+          <li>真正抗16吨液压剪，专业级防盗</li>
+          <li>四节折叠，长度够绑柱子</li>
+          <li>台湾品牌品质好</li>
+        </ul>
+      </div>
+      <div class="card-col con">
+        <h4>缺点</h4>
+        <ul>
+          <li>价格贵¥450+</li>
+          <li>重量较大</li>
+          <li>不够"可爱"，偏硬核风格</li>
+        </ul>
+      </div>
+    </div>
+    <a class="buy" href="https://s.taobao.com/search?q=%E7%AB%8B%E5%85%86+LIQUAN+%E6%8A%98%E5%8F%A0%E9%94%81+%E6%8A%97%E6%B6%B2%E5%8E%8B%E5%89%AA" target="_blank">🛒 淘宝搜 立兆折叠锁</a>
+  </div>
+
+  <div class="card">
+    <div class="card-name">SUSEMSE ChromaRing 硅胶钢缆锁</div>
+    <div class="card-price">¥78 <span>颜值高·硅胶外层·够长</span></div>
+    <div class="card-row">
+      <div class="card-col pro">
+        <h4>优点</h4>
+        <ul>
+          <li>硅胶外壳手感好，颜值高可爱</li>
+          <li>长度够绕柱子两圈有余量</li>
+          <li>密码锁方便</li>
+        </ul>
+      </div>
+      <div class="card-col con">
+        <h4>缺点</h4>
+        <ul>
+          <li>钢缆不抗液压剪❌</li>
+          <li>仅防君子不防小人</li>
+        </ul>
+      </div>
+    </div>
+    <a class="buy" href="https://s.taobao.com/search?q=SUSEMSE+ChromaRing+%E8%87%AA%E8%A1%8C%E8%BD%A6%E5%AF%86%E7%A0%81%E9%94%81+%E7%A1%85%E8%83%B6" target="_blank">🛒 淘宝搜 SUSEMSE硅胶锁</a>
+  </div>
+
+  <div class="tip">
+    <strong>💡 关键结论：</strong>抗液压剪 + 够长绑柱子 = 一把锁无法同时满足。U型锁抗剪但短，钢缆锁长但不抗剪。<br>
+    <strong>推荐方案：</strong>洛克兄弟硅胶U型锁（抗剪+硅胶+可爱 ¥64.5）+ 大行密码钢缆锁（绑柱子 ¥35），双锁约¥100搞定。<br>
+    ⚠️ 折叠车随时可以折叠带走，"眼锁"最靠谱。可加装震动报警器（¥20-30）增加安全感。
+  </div>
+</div>
+
+<!-- ===== 2. 水壶架 ===== -->
+<div class="section">
+  <div class="sec-head">
+    <div class="sec-icon">🥤</div>
+    <h2>2. 水壶架</h2>
+  </div>
+  <div class="sec-need">需求：银色铝合金 · 优雅复古 · 镜面银难挑可暂缓</div>
+
+  <div class="card pick">
+    <div class="badge green">🏆 银色复古天花板</div>
+    <div class="card-name">King Cage 不锈钢水壶架（抛光银）</div>
+    <div class="card-price">¥80-150 <span>美国手工不锈钢</span></div>
+    <div class="card-row">
+      <div class="card-col pro">
+        <h4>优点</h4>
+        <ul>
+          <li>抛光不锈钢银色，质感天花板</li>
+          <li>美国手工打造，复古经典</li>
+          <li>小布/折叠车圈公认搭配</li>
+          <li>不锈钢永不生锈</li>
+        </ul>
+      </div>
+      <div class="card-col con">
+        <h4>缺点</h4>
+        <ul>
+          <li>价格偏高¥80-150</li>
+          <li>国内购买渠道少，可能需代购</li>
+        </ul>
+      </div>
+    </div>
+    <a class="buy" href="https://s.taobao.com/search?q=King+Cage+%E6%B0%B4%E5%A3%B6%E6%9E%B6+%E4%B8%8D%E9%94%88%E9%92%A2+%E6%8A%9B%E5%85%89" target="_blank">🛒 淘宝搜 King Cage不锈钢</a>
+  </div>
+
+  <div class="card">
+    <div class="badge gold">💰 性价比首选</div>
+    <div class="card-name">DARKROCK 黑岩 铝合金水壶架（银色）</div>
+    <div class="card-price">¥25 <span>最便宜银色铝合金</span></div>
+    <div class="card-row">
+      <div class="card-col pro">
+        <h4>优点</h4>
+        <ul>
+          <li>铝合金银色，造型简洁优雅</li>
+          <li>超便宜仅¥25</li>
+          <li>质量可靠</li>
+        </ul>
+      </div>
+      <div class="card-col con">
+        <h4>缺点</h4>
+        <ul>
+          <li>银色偏亚光，不是镜面银</li>
+          <li>质感不如King Cage</li>
+        </ul>
+      </div>
+    </div>
+    <a class="buy" href="https://s.taobao.com/search?q=DARKROCK+%E9%BB%91%E5%B2%A9+%E6%B0%B4%E5%A3%B6%E6%9E%B6+%E9%93%B6%E8%89%B2" target="_blank">🛒 淘宝搜 DARKROCK银色水壶架</a>
+  </div>
+
+  <div class="card">
+    <div class="card-name">kolor 钛银水壶架</div>
+    <div class="card-price">¥29 <span>D7车友推荐最多</span></div>
+    <div class="card-row">
+      <div class="card-col pro">
+        <h4>优点</h4>
+        <ul>
+          <li>钛银色质感好</li>
+          <li>骑行无异响，不影响折叠</li>
+          <li>便宜，D7车友推荐最多</li>
+        </ul>
+      </div>
+      <div class="card-col con">
+        <h4>缺点</h4>
+        <ul>
+          <li>不是纯镜面银</li>
+          <li>造型偏基础</li>
+        </ul>
+      </div>
+    </div>
+    <a class="buy" href="https://item.taobao.com/item.htm?id=773589160426" target="_blank">🛒 淘宝直达 kolor钛银</a>
+    <a class="buy" href="https://item.taobao.com/item.htm?id=733478065055" target="_blank">🛒 淘宝直达 zefal参考款</a>
+  </div>
+
+  <div class="card">
+    <div class="badge gold">✨ 最佳文艺路线</div>
+    <div class="card-name">DIY覆皮改造方案</div>
+    <div class="card-price">¥25(架子) + ¥50(皮料) ≈ ¥75</div>
+    <div class="card-row">
+      <div class="card-col pro">
+        <h4>优点</h4>
+        <ul>
+          <li>银色架子+复古皮面，两不误</li>
+          <li>独一无二，拍照出片</li>
+          <li>与D7橄榄绿绝配</li>
+        </ul>
+      </div>
+      <div class="card-col con">
+        <h4>缺点</h4>
+        <ul>
+          <li>需要动手能力</li>
+          <li>覆皮可能不耐雨淋</li>
+        </ul>
+      </div>
+    </div>
+    <a class="buy" href="https://www.xiaohongshu.com/search_result?keyword=%E6%B0%B4%E5%A3%B6%E6%9E%B6%E8%A6%86%E7%9A%AE+%E8%87%AA%E8%A1%8C%E8%BD%A6" target="_blank">🛒 小红书搜 覆皮教程</a>
+  </div>
+
+  <div class="tip">
+    <strong>💡 建议：</strong>镜面银确实难挑，先入 DARKROCK铝合金银色（¥25）用着，不满意再升级 King Cage 不锈钢（¥80-150复古银色天花板）。最文艺的路线是买银色架+DIY覆皮改造。
+  </div>
+</div>
+
+<!-- ===== 3. 车前包 ===== -->
+<div class="section">
+  <div class="sec-head">
+    <div class="sec-icon">👜</div>
+    <h2>3. 车前包</h2>
+  </div>
+  <div class="sec-need">需求：kuwayo · 配橄榄绿D7 · 好看</div>
+
+  <div class="card pick">
+    <div class="badge green">⭐ 橄榄绿天作之合</div>
+    <div class="card-name">kuwayo 复古车头挂包（棕色皮质）</div>
+    <div class="card-price">¥79 <span>700+评价 · 品牌认可度极高</span></div>
+    <div class="card-row">
+      <div class="card-col pro">
+        <h4>优点</h4>
+        <ul>
+          <li>棕色皮质与D7橄榄绿绝配 🫒+🟤</li>
+          <li>复古颜值高，拍照出片</li>
+          <li>容量够放手机纸巾钥匙</li>
+          <li>700+评价，品质稳定</li>
+          <li>与kuwayo其他配件风格统一</li>
+        </ul>
+      </div>
+      <div class="card-col con">
+        <h4>缺点</h4>
+        <ul>
+          <li>需配猪鼻架安装</li>
+          <li>容量有限，不适合大件</li>
+          <li>皮质淋雨需注意保养</li>
+        </ul>
+      </div>
+    </div>
+    <a class="buy" href="https://detail.tmall.com/item.htm?id=752649470446" target="_blank">🛒 天猫直达 kuwayo车前包</a>
+    <a class="buy" href="https://s.taobao.com/search?q=kuwayo+%E5%A4%8D%E5%8F%A4%E8%BD%A6%E5%A4%B4%E6%8C%82%E5%8C%85" target="_blank">🛒 淘宝搜 kuwayo车头包</a>
+  </div>
+
+  <div class="tip">
+    <strong>💡 配色灵感：</strong>橄榄绿D7 + 棕色皮质车前包 + 棕色坐垫 + 棕色把套 = <strong>完美的复古军旅配色</strong>🌿<br>
+    kuwayo家还有车锁/气嘴/尾灯等配件可一条龙搭配，风格高度统一。
+  </div>
+</div>
+
+<!-- ===== 4. 头盔 ===== -->
+<div class="section">
+  <div class="sec-head">
+    <div class="sec-icon">🪖</div>
+    <h2>4. 头盔</h2>
+  </div>
+  <div class="sec-need">需求：MIPS防护 · 迪卡侬优先 · 女士款</div>
+
+  <div class="card pick">
+    <div class="badge green">⭐ 迪卡侬+MIPS首选</div>
+    <div class="card-name">迪卡侬 ST500 MIPS 骑行头盔</div>
+    <div class="card-price">¥289 <span>迪卡侬门店可试戴</span></div>
+    <div class="card-row">
+      <div class="card-col pro">
+        <h4>优点</h4>
+        <ul>
+          <li>迪卡侬品牌 ✅ 售后无忧</li>
+          <li>MIPS多向冲击防护 ✅</li>
+          <li>CE认证安全可靠</li>
+          <li>360°旋钮调节贴合头型</li>
+          <li>门店可试戴，不合适可退</li>
+        </ul>
+      </div>
+      <div class="card-col con">
+        <h4>缺点</h4>
+        <ul>
+          <li>造型偏运动，复古感一般</li>
+          <li>颜色选择有限</li>
+        </ul>
+      </div>
+    </div>
+    <a class="buy" href="https://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC+ST500+MIPS+%E5%A4%B4%E7%9B%94" target="_blank">🛒 淘宝搜 迪卡侬ST500 MIPS</a>
+    <a class="buy" href="https://www.decathlon.com.cn/" target="_blank">🛒 迪卡侬官网</a>
+  </div>
+
+  <div class="card">
+    <div class="badge gold">🏆 299元MIPS天花板</div>
+    <div class="card-name">闪电 Specialized Align II MIPS</div>
+    <div class="card-price">¥299 <span>5星安全评级</span></div>
+    <div class="card-row">
+      <div class="card-col pro">
+        <h4>优点</h4>
+        <ul>
+          <li>MIPS防护 ✅</li>
+          <li>弗吉尼亚理工大学5星安全评级</li>
+          <li>造型成熟时髦，不像便宜盔</li>
+          <li>299元MIPS性价比天花板</li>
+          <li>美骑网开箱好评</li>
+        </ul>
+      </div>
+      <div class="card-col con">
+        <h4>缺点</h4>
+        <ul>
+          <li>非迪卡侬品牌，门店少</li>
+          <li>偏运动风</li>
+        </ul>
+      </div>
+    </div>
+    <a class="buy" href="https://www.specialized.com.cn/cn/zh/align-ii/p/1000207957" target="_blank">🛒 闪电官网直达</a>
+    <a class="buy" href="https://s.taobao.com/search?q=Specialized+Align+II+MIPS+%E5%A4%B4%E7%9B%94" target="_blank">🛒 淘宝搜 闪电Align II</a>
+  </div>
+
+  <div class="card">
+    <div class="card-name">迪卡侬 MOUR 骑行头盔</div>
+    <div class="card-price">¥149-199 <span>最便宜迪卡侬款</span></div>
+    <div class="card-row">
+      <div class="card-col pro">
+        <h4>优点</h4>
+        <ul>
+          <li>迪卡侬品牌 ✅</li>
+          <li>EN 1078认证</li>
+          <li>9通风口透气</li>
+          <li>便宜</li>
+        </ul>
+      </div>
+      <div class="card-col con">
+        <h4>缺点</h4>
+        <ul>
+          <li>⚠️ 基础款无MIPS</li>
+          <li>造型偏运动</li>
+        </ul>
+      </div>
+    </div>
+    <a class="buy" href="https://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC+MOUR+%E5%A4%B4%E7%9B%94" target="_blank">🛒 淘宝搜 迪卡侬MOUR</a>
+  </div>
+
+  <div class="tip">
+    <strong>💡 建议：</strong>迪卡侬ST500 MIPS（¥289）是最稳妥的选择 — 有MIPS+可试戴+可退换。如果门店没MIPS款，Specialized Align II MIPS（¥299）是同价位最佳替代，5星安全评级。<br>
+    ⚠️ 头盔属于"根据自己喜爱挑选"的类别，<strong>强烈建议带女友去迪卡侬门店试戴</strong>，舒适度比什么都重要！
+  </div>
+</div>
+
+<!-- ===== 5. 车前灯 ===== -->
+<div class="section">
+  <div class="sec-head">
+    <div class="sec-icon">💡</div>
+    <h2>5. 车前灯</h2>
+  </div>
+  <div class="sec-need">需求：夜骑照明 · Type-C充电 · 性价比</div>
+
+  <div class="card pick">
+    <div class="badge gold">💰 性价比首选</div>
+    <div class="card-name">洛克兄弟 RHL1000 前灯</div>
+    <div class="card-price">¥100-138 <span>1000流明 · Type-C充电</span></div>
+    <div class="card-row">
+      <div class="card-col pro">
+        <h4>优点</h4>
+        <ul>
+          <li>1000流明亮度够用</li>
+          <li>Type-C充电方便</li>
+          <li>5种灯光模式</li>
+          <li>吊装适配折叠车</li>
+          <li>价格便宜</li>
+        </ul>
+      </div>
+      <div class="card-col con">
+        <h4>缺点</h4>
+        <ul>
+          <li>无德规切线，对向来车可能眩目</li>
+          <li>低配款功能基础</li>
+        </ul>
+      </div>
+    </div>
+    <a class="buy" href="https://s.taobao.com/search?q=%E6%B4%9B%E5%85%8B%E5%85%84%E5%BC%9F+RHL1000+%E5%89%8D%E7%81%AF" target="_blank">🛒 淘宝搜 洛克兄弟RHL1000</a>
+  </div>
+
+  <div class="card">
+    <div class="badge green">🏆 专业夜骑首选</div>
+    <div class="card-name">迈极炫 CBL1600 PRO 前灯</div>
+    <div class="card-price">¥339-499 <span>德规切线 · 远近光 · IPX6防水</span></div>
+    <div class="card-row">
+      <div class="card-col pro">
+        <h4>优点</h4>
+        <ul>
+          <li>德规截止线不眩目，更安全</li>
+          <li>远近光调节</li>
+          <li>IPX6防水</li>
+          <li>1600流明超强</li>
+          <li>智能电量显示</li>
+        </ul>
+      </div>
+      <div class="card-col con">
+        <h4>缺点</h4>
+        <ul>
+          <li>价格偏高¥339+</li>
+          <li>重量略大</li>
+        </ul>
+      </div>
+    </div>
+    <a class="buy" href="https://s.taobao.com/search?q=%E8%BF%88%E6%9E%81%E7%82%AB+CBL1600+PRO+%E5%89%8D%E7%81%AF" target="_blank">🛒 淘宝搜 迈极炫CBL1600</a>
+  </div>
+
+  <div class="card">
+    <div class="card-name">雷夫曼 RAVEMEN K6-1200 前灯</div>
+    <div class="card-price">¥200-280 <span>智能日行灯 · 防眩目</span></div>
+    <div class="card-row">
+      <div class="card-col pro">
+        <h4>优点</h4>
+        <ul>
+          <li>智能日行灯模式</li>
+          <li>1200流明</li>
+          <li>防眩目光斑设计</li>
+          <li>4000mAh大电池续航久</li>
+        </ul>
+      </div>
+      <div class="card-col con">
+        <h4>缺点</h4>
+        <ul>
+          <li>不支持吊装</li>
+          <li>品牌知名度不如洛克兄弟</li>
+        </ul>
+      </div>
+    </div>
+    <a class="buy" href="https://s.taobao.com/search?q=RAVEMEN+K6+%E5%89%8D%E7%81%AF" target="_blank">🛒 淘宝搜 雷夫曼K6</a>
+  </div>
+
+  <div class="tip">
+    <strong>💡 建议：</strong>偶尔夜骑选洛克兄弟RHL1000（¥100-138），经常夜骑选迈极炫CBL1600 PRO（¥339，德规切线对向车不眩目更安全）。
+  </div>
+</div>
+
+<!-- ===== 已确定 + 总预算 ===== -->
+<div class="summary">
+  <h2 style="color:#556B2F; font-size:18px; margin-bottom:16px;">💰 全车配件总览 & 预算</h2>
+  <table>
+    <thead>
+      <tr><th>配件</th><th>推荐方案</th><th>价格</th><th>状态</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>🪑 坐垫</td><td>大行原装复古棕色坐垫</td><td>¥80-120</td><td>✅ 已确定</td></tr>
+      <tr><td>🦶 脚踏</td><td>维格M111银色快拆折叠</td><td>¥200-235</td><td>✅ 已确定</td></tr>
+      <tr><td>🔴 尾灯</td><td>洛克兄弟Q1 MAX 刹车感应</td><td>¥43-68</td><td>✅ 已确定</td></tr>
+      <tr><td>🔒 车锁</td><td>洛克兄弟硅胶U型锁 + 大行钢缆锁</td><td>≈¥100</td><td>⏳ 待定</td></tr>
+      <tr><td>🥤 水壶架</td><td>DARKROCK银色铝合金 → 可能升级King Cage</td><td>¥25-150</td><td>⏳ 暂缓</td></tr>
+      <tr><td>👜 车前包</td><td>kuwayo复古棕色皮质车头挂包</td><td>¥79</td><td>⏳ 待定</td></tr>
+      <tr><td>🪖 头盔</td><td>迪卡侬ST500 MIPS → 建议门店试戴</td><td>¥289</td><td>⏳ 待定</td></tr>
+      <tr><td>💡 前灯</td><td>洛克兄弟RHL1000 / 迈极炫CBL1600</td><td>¥100-339</td><td>⏳ 待定</td></tr>
+      <tr class="total"><td>💰 合计</td><td>经济方案 ≈ ¥650 / 推荐方案 ≈ ¥1,000</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 配色方案 -->
+<div class="section" style="text-align:center;">
+  <h2 style="color:#556B2F; font-size:18px; margin-bottom:10px;">🎨 D7橄榄绿复古军旅配色</h2>
+  <p style="color:#888; font-size:13px;">橄榄绿车架 + 银色金属 + 棕色皮件 = 完美复古搭配</p>
+  <div class="palette">
+    <div class="swatch">
+      <div class="box" style="background: linear-gradient(135deg, #556B2F, #6B8E23);"></div>
+      <div class="lbl">橄榄绿<br>车架·D7</div>
+    </div>
+    <div class="swatch">
+      <div class="box" style="background: linear-gradient(135deg, #C0C0C0, #E8E8E8);"></div>
+      <div class="lbl">银色<br>脚踏·水壶架</div>
+    </div>
+    <div class="swatch">
+      <div class="box" style="background: linear-gradient(135deg, #8B4513, #CD853F);"></div>
+      <div class="lbl">棕色皮件<br>坐垫·把套·车包</div>
+    </div>
+    <div class="swatch">
+      <div class="box" style="background: #2C2C2C;"></div>
+      <div class="lbl">黑色<br>车灯·车锁</div>
+    </div>
+    <div class="swatch">
+      <div class="box" style="background: linear-gradient(135deg, #FAFAFA, #F5F5DC);"></div>
+      <div class="lbl">白色/米色<br>头盔</div>
+    </div>
+  </div>
+  <div class="tip" style="text-align:left; margin-top:16px;">
+    <strong>🎀 给女友的贴心提醒：</strong>
+    <ul style="margin-top:6px; padding-left:16px; line-height:2.2;">
+      <li>头盔务必<strong>去迪卡侬门店试戴</strong>，舒适度比颜值重要</li>
+      <li>kuwayo棕色皮质车前包跟橄榄绿D7是<strong>天作之合</strong>，不用犹豫</li>
+      <li>水壶架镜面银确实难挑，先入¥25的DARKROCK用着，不急</li>
+      <li>车锁双锁方案约¥100搞定，比一把贵的锁更安全</li>
+      <li>所有锁都防不了专业小偷，折叠车<strong>尽量不离开视线</strong></li>
+    </ul>
+  </div>
+</div>
+
+<div class="note">
+  📌 数据来源：小红书热帖 + 骑行社区（77bike、美骑网、知乎）+ 淘宝/京东评价<br>
+  ⚠️ 价格为搜索时参考价，实际购买价格可能有波动<br>
+  🚲 祝骑行愉快！
+</div>
+
+</div>
+</body>
+</html>

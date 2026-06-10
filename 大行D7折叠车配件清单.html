@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大行D7折叠车配件清单 🚲</title>
+<style>
+  /* 使用系统字体，无需加载外部资源 */
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: #f5f0eb;
+    color: #3a3a3a;
+    line-height: 1.7;
+    padding: 0;
+  }
+  
+  .cover {
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 30%, #CD853F 70%, #DEB887 100%);
+    padding: 80px 40px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .cover::before {
+    content: '🚲';
+    font-size: 200px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.08;
+  }
+  
+  .cover h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  }
+  
+  .cover .subtitle {
+    font-size: 18px;
+    font-weight: 300;
+    opacity: 0.9;
+    margin-bottom: 8px;
+  }
+  
+  .cover .date {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-top: 20px;
+  }
+  
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 20px;
+  }
+  
+  .toc {
+    background: white;
+    border-radius: 16px;
+    padding: 30px 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  
+  .toc h2 {
+    font-size: 20px;
+    color: #8B4513;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #DEB887;
+    padding-bottom: 8px;
+  }
+  
+  .toc ol {
+    padding-left: 20px;
+  }
+  
+  .toc li {
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+  
+  .toc a {
+    color: #A0522D;
+    text-decoration: none;
+  }
+  
+  .toc a:hover {
+    text-decoration: underline;
+  }
+
+  .section {
+    background: white;
+    border-radius: 16px;
+    padding: 36px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  
+  .section-icon {
+    font-size: 36px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fdf6ef;
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+  
+  .section h2 {
+    font-size: 22px;
+    color: #8B4513;
+    font-weight: 700;
+  }
+  
+  .section .need {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 20px;
+    padding-left: 64px;
+    margin-top: -4px;
+  }
+  
+  .product-card {
+    border: 1px solid #f0ebe5;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 16px;
+    transition: box-shadow 0.2s;
+  }
+  
+  .product-card:hover {
+    box-shadow: 0 4px 16px rgba(139,69,19,0.1);
+  }
+  
+  .product-card.recommended {
+    border: 2px solid #CD853F;
+    background: #fffcf8;
+  }
+  
+  .product-card .badge {
+    display: inline-block;
+    background: #CD853F;
+    color: white;
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  
+  .product-card .badge.budget {
+    background: #6b8e23;
+  }
+  
+  .product-card .badge.premium {
+    background: #b8860b;
+  }
+  
+  .product-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #3a3a3a;
+    margin-bottom: 4px;
+  }
+  
+  .product-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: #c0392b;
+    margin-bottom: 10px;
+  }
+  
+  .product-price span {
+    font-size: 13px;
+    color: #999;
+    font-weight: 400;
+  }
+  
+  .product-reason {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 6px;
+    font-style: italic;
+  }
+  
+  .buy-link {
+    display: inline-block;
+    color: #CD853F;
+    font-size: 13px;
+    text-decoration: none;
+    border: 1px solid #DEB887;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    transition: all 0.2s;
+    font-style: normal;
+  }
+  
+  .buy-link:hover {
+    background: #CD853F;
+    color: white;
+  }
+  
+  .pros-cons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  
+  .pros, .cons {
+    flex: 1;
+    min-width: 200px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  
+  .pros h4 {
+    color: #27ae60;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  
+  .cons h4 {
+    color: #e74c3c;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  
+  .pros li, .cons li {
+    list-style: none;
+    padding-left: 16px;
+    position: relative;
+  }
+  
+  .pros li::before {
+    content: '✅';
+    position: absolute;
+    left: 0;
+    font-size: 11px;
+  }
+  
+  .cons li::before {
+    content: '⚠️';
+    position: absolute;
+    left: 0;
+    font-size: 11px;
+  }
+  
+  .suggestion {
+    background: #fdf6ef;
+    border-left: 4px solid #CD853F;
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #8B4513;
+  }
+  
+  .suggestion strong {
+    color: #8B4513;
+  }
+  
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  
+  .summary-table th {
+    background: #8B4513;
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 500;
+  }
+  
+  .summary-table th:first-child {
+    border-radius: 8px 0 0 0;
+  }
+  
+  .summary-table th:last-child {
+    border-radius: 0 8px 0 0;
+  }
+  
+  .summary-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f0ebe5;
+  }
+  
+  .summary-table tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .summary-table tr:hover {
+    background: #fffcf8;
+  }
+  
+  .summary-table .total-row {
+    font-weight: 700;
+    background: #fdf6ef !important;
+    color: #8B4513;
+    font-size: 15px;
+  }
+  
+  .color-tip {
+    background: linear-gradient(135deg, #f5f0eb, #fdf6ef);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 28px;
+    text-align: center;
+  }
+  
+  .color-tip h3 {
+    color: #8B4513;
+    margin-bottom: 12px;
+    font-size: 18px;
+  }
+  
+  .color-palette {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  
+  .color-swatch {
+    text-align: center;
+  }
+  
+  .color-swatch .swatch {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    margin: 0 auto 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  .color-swatch .label {
+    font-size: 12px;
+    color: #666;
+  }
+  
+  .note {
+    font-size: 12px;
+    color: #999;
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+  }
+  
+  @media print {
+    body { background: white; }
+    .section { box-shadow: none; border: 1px solid #eee; }
+    .product-card:hover { box-shadow: none; }
+  }
+  
+  @media (max-width: 600px) {
+    .cover h1 { font-size: 28px; }
+    .section { padding: 20px; }
+    .pros-cons { flex-direction: column; }
+    .container { padding: 16px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>🚲 大行D7折叠车配件清单</h1>
+  <div class="subtitle">Boardwalk D7 · 女友复古可爱版 · 小红书热帖推荐整理</div>
+  <div class="subtitle">复古英伦风 · 银色+棕色统一配色 · 兼顾颜值与实用</div>
+  <div class="date">2026年6月 整理</div>
+</div>
+
+<div class="container">
+
+<!-- 目录 -->
+<div class="toc">
+  <h2>📋 目录</h2>
+  <ol>
+    <li><a href="#lock">🔒 车锁 — 抗液压剪、硅胶外层、可爱复古</a></li>
+    <li><a href="#bottle">🥤 水壶架 / 咖啡杯架 — 银色复古</a></li>
+    <li><a href="#bag">👜 车前包 — 复古文艺</a></li>
+    <li><a href="#saddle">🪑 坐垫 — 大行舒适棕色</a></li>
+    <li><a href="#pedal">🦶 脚踏 — 铝合金折叠银色</a></li>
+    <li><a href="#frontlight">💡 车前灯 — 夜骑必备</a></li>
+    <li><a href="#helmet">🪖 头盔 — 复古可爱女生款</a></li>
+    <li><a href="#rearlight">🔴 车尾灯 — TypeC充电、续航久（优先）</a></li>
+    <li><a href="#summary">💰 总预算参考</a></li>
+    <li><a href="#colors">🎨 配色方案</a></li>
+  </ol>
+</div>
+
+<!-- 1. 车锁 -->
+<div class="section" id="lock">
+  <div class="section-header">
+    <div class="section-icon">🔒</div>
+    <h2>1. 车锁</h2>
+  </div>
+  <div class="need">需求：可爱 · 抗液压剪 · 外层硅胶 · 够长可绑柱状物</div>
+
+  <div class="product-card recommended">
+    <div class="badge">⭐ 首选推荐</div>
+    <div class="product-name">SUSEMSE 硅胶钢缆锁</div>
+    <div class="product-price">¥60-90 <span>｜淘宝搜"susemse"</span></div>
+    <div class="product-reason">小红书87赞帖"被偷2辆后终于找到的锁"，最符合全部需求</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=SUSEMSE+ChromaRing+%E8%87%AA%E8%A1%8C%E8%BD%A6%E5%AF%86%E7%A0%81%E9%94%81+%E7%A1%85%E8%83%B6" target="_blank">🛒 淘宝搜 SUSEMSE硅胶锁</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>硅胶外壳手感好，颜值高</li>
+          <li>长度够绕柱子两圈有余量</li>
+          <li>密码锁方便，不用带钥匙</li>
+          <li>小巧可挂在包上/车把上</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>钢缆仍不抗液压剪</li>
+          <li>密码锁不如钥匙锁安全</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">大行折叠锁</div>
+    <div class="product-price">¥100-150 <span>｜大行原厂配件</span></div>
+    <div class="product-reason">小红书198赞P10配件帖推荐，原厂适配</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=%E5%A4%A7%E8%A1%8C+DAHON+%E6%8A%98%E5%8F%A0%E8%87%AA%E8%A1%8C%E8%BD%A6%E9%94%81" target="_blank">🛒 淘宝搜 大行折叠锁</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>83cm长度够长</li>
+          <li>不影响折叠，车座收纳</li>
+          <li>原厂适配，一体感好</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>无硅胶外层</li>
+          <li>不抗液压剪</li>
+          <li>600g偏重</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">普利司通 复古马蹄锁</div>
+    <div class="product-price">¥80-120 <span>｜日本品牌，温州生产</span></div>
+    <div class="product-reason">你之前关注的款式，颜值复古可爱，小红书118赞帖推荐</div>
+    <a class="buy-link" href="https://item.taobao.com/item.htm?id=701180868548" target="_blank">🛒 淘宝直达 普利司通马蹄锁</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>可爱复古颜值高</li>
+          <li>日本品牌品质好</li>
+          <li>钥匙手柄大防误吞设计</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>太短绑不了柱子</li>
+          <li>不抗液压剪</li>
+          <li>可能影响D7折叠</li>
+          <li>只能锁轮组不够安全</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge budget">💰 性价比</div>
+    <div class="product-name">kuwayo 车锁</div>
+    <div class="product-price">¥51 <span>｜淘宝kuwayo店铺</span></div>
+    <div class="product-reason">151赞D7改装帖使用，D7车友验证</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=kuwayo+%E8%87%AA%E8%A1%8C%E8%BD%A6%E9%94%81+%E8%B1%B9%E7%BA%B9" target="_blank">🛒 淘宝搜 kuwayo车锁</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>价格便宜</li>
+          <li>D7车友实测可用</li>
+          <li>有豹纹等可爱款</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>便宜锁可靠性一般</li>
+          <li>不抗液压剪</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="suggestion">
+    <strong>💡 建议方案：</strong>SUSEMSE硅胶锁（绑柱子用，¥70）+ 大行折叠锁（日常防君子，¥120），双锁策略。⚠️ 小红书用户共识：<em>"在液压剪面前没有剪不开的锁"</em>，防君子不防小人。可加装震动报警器（¥20-30），小偷会害怕。
+  </div>
+</div>
+
+<!-- 2. 水壶架 -->
+<div class="section" id="bottle">
+  <div class="section-header">
+    <div class="section-icon">🥤</div>
+    <h2>2. 水壶架 / 咖啡杯架</h2>
+  </div>
+  <div class="need">需求：银色 · 复古 · 可爱文艺</div>
+
+  <div class="product-card recommended">
+    <div class="badge budget">💰 性价比之王</div>
+    <div class="product-name">kolor 钛银水壶架</div>
+    <div class="product-price">¥29 <span>｜淘宝kolor店铺</span></div>
+    <div class="product-reason">151赞D7改装帖推荐，D7车友推荐最多的水壶架</div>
+    <a class="buy-link" href="https://item.taobao.com/item.htm?id=773589160426" target="_blank">🛒 淘宝直达 kolor水壶架</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>价格超便宜仅¥29</li>
+          <li>骑行无异响</li>
+          <li>不影响折叠</li>
+          <li>银色复古搭配D7</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>功能基础无特殊设计</li>
+          <li>位置容易勾裤子</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">MINOURA 水壶架</div>
+    <div class="product-price">¥80-120 <span>｜日本品牌</span></div>
+    <div class="product-reason">55赞D7配件帖推荐，专业品牌</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=MINOURA+%E6%B0%B4%E5%A3%B6%E6%9E%B6+%E8%87%AA%E8%A1%8C%E8%BD%A6" target="_blank">🛒 淘宝搜 MINOURA水壶架</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>专业品牌品质好</li>
+          <li>稳定不晃</li>
+          <li>喝水转身就拿到</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>价格偏高</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">zefal 水壶架（银色参考款）</div>
+    <div class="product-price">¥40-60 <span>｜法国品牌</span></div>
+    <div class="product-reason">你之前参考的款式，经典造型</div>
+    <a class="buy-link" href="https://item.taobao.com/item.htm?id=733478065055" target="_blank">🛒 淘宝直达 zefal水壶架</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>法国品牌经典造型</li>
+          <li>银色可选</li>
+          <li>价格适中</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>国内购买渠道少</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge premium">✨ 文艺复古</div>
+    <div class="product-name">专人定制覆皮水壶架</div>
+    <div class="product-price">¥47-75 <span>｜小红书私信定制</span></div>
+    <div class="product-reason">小红书47赞帖"大行折叠车的心情件，复古风水壶架"，独一无二</div>
+    <a class="buy-link" href="https://www.xiaohongshu.com/search_result?keyword=%E5%A4%A7%E8%A1%8C%E6%8A%98%E5%8F%A0%E8%BD%A6+%E5%A4%8D%E5%8F%A4%E6%B0%B4%E5%A3%B6%E6%9E%B6+%E5%AE%9A%E5%88%B6" target="_blank">🛒 小红书搜 定制覆皮水壶架</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>独一无二复古质感</li>
+          <li>覆皮工艺拍照出片</li>
+          <li>可定制颜色皮料</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>需等定制周期</li>
+          <li>价格偏高</li>
+          <li>覆皮可能不耐雨淋</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">夸贝(DDLCOL) 咖啡杯架</div>
+    <div class="product-price">¥50-80 <span>｜小红书搜"夸贝旗舰店"</span></div>
+    <div class="product-reason">126赞帖推荐，专为折叠车设计的咖啡杯架</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=DDLCOL%E5%A4%B8%E8%B4%9D+%E5%92%96%E5%95%A1%E6%9D%AF%E6%9E%B6+%E5%A4%A7%E8%A1%8C" target="_blank">🛒 淘宝搜 夸贝咖啡杯架</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>可放矿泉水瓶/脉动瓶</li>
+          <li>折叠车通用适配好</li>
+          <li>文艺颜值高</li>
+          <li>不跟方向把一起转</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>颠簸容易洒</li>
+          <li>太细的瓶子不行</li>
+          <li>一物不能二用</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">DIY改造：水壶架覆皮</div>
+    <div class="product-price">¥75左右 <span>｜自购皮料+工具</span></div>
+    <div class="product-reason">小红书75赞帖"自行车水壶架-从抛光到覆皮"，自己动手更有趣</div>
+    <a class="buy-link" href="https://www.xiaohongshu.com/search_result?keyword=%E6%B0%B4%E5%A3%B6%E6%9E%B6%E8%A6%86%E7%9A%AE+%E8%87%AA%E8%A1%8C%E8%BD%A6" target="_blank">🛒 小红书搜 覆皮教程</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>自己动手有成就感</li>
+          <li>可完全按喜好定制</li>
+          <li>性价比不错</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>需要动手能力</li>
+          <li>需要购买皮料和工具</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="suggestion">
+    <strong>💡 建议：</strong>日常选 kolor钛银（¥29性价比之王），文艺范选定制覆皮款（¥47-75）。咖啡杯架颜值在线但实用性一般，可做第二阶段升级。
+  </div>
+</div>
+
+<!-- 3. 车前包 -->
+<div class="section" id="bag">
+  <div class="section-header">
+    <div class="section-icon">👜</div>
+    <h2>3. 车前包</h2>
+  </div>
+  <div class="need">需求：复古 · 文艺 · 容量够日常</div>
+
+  <div class="product-card recommended">
+    <div class="badge">⭐ 品牌首选</div>
+    <div class="product-name">kuwayo 复古车前包</div>
+    <div class="product-price">¥50-80 <span>｜淘宝kuwayo店铺</span></div>
+    <div class="product-reason">多位D7车友推荐，品牌认可度高</div>
+    <a class="buy-link" href="https://detail.tmall.com/item.htm?id=752649470446" target="_blank">🛒 天猫直达 kuwayo车前包</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>颜值复古文艺</li>
+          <li>容量够放手机纸巾</li>
+          <li>拿取方便</li>
+          <li>与kuwayo其他配件风格统一</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>需配猪鼻架安装</li>
+          <li>容量有限不适合大件</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge budget">💰 颜值性价比</div>
+    <div class="product-name">车头三角包</div>
+    <div class="product-price">¥41</div>
+    <div class="product-reason">408赞评测帖颜值冠军，好搭好装</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=%E8%87%AA%E8%A1%8C%E8%BD%A6+%E4%B8%89%E8%A7%92%E5%8C%85+%E8%BD%A6%E5%A4%B4%E5%8C%85+%E5%A4%8D%E5%8F%A4" target="_blank">🛒 淘宝搜 三角车前包</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>颜值最高，好搭好装</li>
+          <li>性价比超高仅¥41</li>
+          <li>配P8/D7大小合适</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>内部结构简单，仅一个拉链口袋</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">rhinnowalk 车头包 + 猪鼻架</div>
+    <div class="product-price">¥121 + ¥78 = ¥199 <span>｜总投¥199</span></div>
+    <div class="product-reason">151赞D7帖推荐，D7专用适配</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=Rhinowalk+%E6%8A%98%E5%8F%A0%E8%87%AA%E8%A1%8C%E8%BD%A6%E8%BD%A6%E5%A4%B4%E5%8C%85" target="_blank">🛒 淘宝搜 Rhinowalk车头包</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>D7适配好</li>
+          <li>容量够手机纸巾</li>
+          <li>质量好做工精细</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>总价¥199偏高</li>
+          <li>需猪鼻架配合</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">ulac 前梁包</div>
+    <div class="product-price">¥48</div>
+    <div class="product-reason">408赞评测帖唯一可放水的车前包</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=ulac+%E8%87%AA%E8%A1%8C%E8%BD%A6%E5%8C%85+%E5%89%8D%E6%A2%81%E5%8C%85" target="_blank">🛒 淘宝搜 ulac前梁包</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>唯一大开口可放水</li>
+          <li>前面网兜可插手机</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>放水后无额外空间</li>
+          <li>满瓶水龙头明显重</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">犀牛车前包</div>
+    <div class="product-price">¥25</div>
+    <div class="product-reason">408赞评测帖，分区最合理</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=%E7%8A%80%E7%89%9B+%E8%87%AA%E8%A1%8C%E8%BD%A6%E8%BD%A6%E5%89%8D%E5%8C%85" target="_blank">🛒 淘宝搜 犀牛车前包</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>分区最合理</li>
+          <li>前面分区放手机</li>
+          <li>超便宜仅¥25</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>单绑带无法居中安装</li>
+          <li>重量增加时向内倾斜</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="suggestion">
+    <strong>💡 建议：</strong>kuwayo复古车前包（颜值+品牌认可），或三角包（¥41性价比颜值双在线）。如果需要带水壶，ulac前梁包是唯一选择。
+  </div>
+</div>
+
+<!-- 4. 坐垫 -->
+<div class="section" id="saddle">
+  <div class="section-header">
+    <div class="section-icon">🪑</div>
+    <h2>4. 坐垫</h2>
+  </div>
+  <div class="need">需求：大行舒适坐垫 · 棕色 ✅ 已确定方向</div>
+
+  <div class="product-card recommended">
+    <div class="badge">⭐ 原厂首选</div>
+    <div class="product-name">大行原装复古棕色坐垫</div>
+    <div class="product-price">¥80-120 <span>｜大行官方/淘宝大行配件店</span></div>
+    <div class="product-reason">原厂适配，棕色与D7把套前后呼应，配色最协调</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=%E5%A4%A7%E8%A1%8C+dahon+%E5%A4%8D%E5%8F%A4%E6%A3%95%E8%89%B2%E5%9D%90%E5%9E%AB" target="_blank">🛒 淘宝搜 大行原装棕色坐垫</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>原装适配完美</li>
+          <li>棕色与D7把套呼应配色协调</li>
+          <li>内置弹弓减震保护脊腰</li>
+          <li>性价比高</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>部分用户反馈偏硬</li>
+          <li>长途骑行可能不适</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge premium">✨ 舒适升级</div>
+    <div class="product-name">维乐 VELO 3226 复古棕色坐垫</div>
+    <div class="product-price">¥145-188 <span>｜京东/淘宝</span></div>
+    <div class="product-reason">京东好评率94%，加厚超软舒适</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=VELO+%E7%BB%B4%E4%B9%90+3226+%E5%A4%8D%E5%8F%A4%E6%A3%95%E8%89%B2%E5%9D%90%E5%9E%AB" target="_blank">🛒 淘宝搜 维乐3226坐垫</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>加厚超软舒适</li>
+          <li>适配大行/小布</li>
+          <li>复古棕色皮面质感好</li>
+          <li>京东好评率94%</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>价格偏高</li>
+          <li>偏软可能影响发力</li>
+          <li>重量稍大</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge premium">🏆 复古天花板</div>
+    <div class="product-name">Brooks B17 复古牛皮坐垫</div>
+    <div class="product-price">¥1,200-1,720 <span>｜英国手工真皮</span></div>
+    <div class="product-reason">复古坐垫天花板，折叠车圈"经典搭档"</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=Brooks+B17+%E8%87%AA%E8%A1%8C%E8%BD%A6%E5%9D%90%E5%9E%AB" target="_blank">🛒 淘宝搜 Brooks B17坐垫</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>真皮越骑越贴合</li>
+          <li>铜钉工艺拍照出片</li>
+          <li>经典复古造型无出其右</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>价格昂贵¥1,200+</li>
+          <li>需要磨合期</li>
+          <li>较重，安装较困难</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">Selle Royal A200URO</div>
+    <div class="product-price">¥168-427 <span>｜意大利品牌</span></div>
+    <div class="product-reason">意大利品牌，曾为大行定制座垫</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=Selle+Royal+A200URO+%E5%9D%90%E5%9E%AB" target="_blank">🛒 淘宝搜 Selle Royal坐垫</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>硅胶填充舒适</li>
+          <li>中控设计减少压迫40%</li>
+          <li>专业设计适合中长途</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>造型偏运动复古感弱</li>
+          <li>价格跨度大</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="suggestion">
+    <strong>💡 建议：</strong>大行原装棕色坐垫（¥80-120，原厂适配+配色协调+性价比高）。如觉得偏硬可升级维乐3226（¥145-188）。预算无上限选Brooks B17（复古天花板）。
+  </div>
+</div>
+
+<!-- 5. 脚踏 -->
+<div class="section" id="pedal">
+  <div class="section-header">
+    <div class="section-icon">🦶</div>
+    <h2>5. 脚踏</h2>
+  </div>
+  <div class="need">需求：铝合金 · 折叠 · 银色</div>
+
+  <div class="product-card recommended">
+    <div class="badge">⭐ 推荐首选</div>
+    <div class="product-name">维格 Wellgo M111 银色快拆折叠脚踏</div>
+    <div class="product-price">¥200-235 <span>｜淘宝/京东</span></div>
+    <div class="product-reason">轻量+阳极银色精致+二代快拆，折叠车圈好评</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=wellgo+M111+%E6%8A%98%E5%8F%A0%E8%84%9A%E8%B8%8F+%E9%93%B6%E8%89%B2" target="_blank">🛒 淘宝搜 维格M111脚踏</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>单只仅158g轻量</li>
+          <li>二代快拆更方便顺滑</li>
+          <li>双面齿纹抓脚好</li>
+          <li>CNC铝合金阳极银色精致</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>比M079贵约50%</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge budget">💰 性价比</div>
+    <div class="product-name">维格 Wellgo M079 银色折叠脚踏</div>
+    <div class="product-price">¥120-160 <span>｜淘宝/京东</span></div>
+    <div class="product-reason">77bike论坛骑友推荐性价比首选</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=wellgo+M079+%E6%8A%98%E5%8F%A0%E8%84%9A%E8%B8%8F+%E9%93%B6%E8%89%B2" target="_blank">🛒 淘宝搜 维格M079脚踏</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>性价比高</li>
+          <li>铝合金锻造刚性好</li>
+          <li>银色阳极质感鲜亮</li>
+          <li>大踏面防滑</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>一代折叠机构不如二代顺滑</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">MKS MT-E Ezy 银色快拆脚踏</div>
+    <div class="product-price">¥183 <span>｜日本制造</span></div>
+    <div class="product-reason">日系品质，快拆机构成熟可靠</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=MKS+MT-E+Ezy+%E8%84%9A%E8%B8%8F" target="_blank">🛒 淘宝搜 MKS MT-E脚踏</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>日本制造品质好</li>
+          <li>快拆机构成熟可靠</li>
+          <li>银色经典低调</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>单面踩踏需翻面</li>
+          <li>塑料面不耐刮</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge premium">🏆 品质天花板</div>
+    <div class="product-name">MKS Promenade Ezy 银色双面快拆</div>
+    <div class="product-price">¥590 <span>｜日本制造</span></div>
+    <div class="product-reason">折叠车和小布的"经典搭配"，品质极佳</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=MKS+Promenade+Ezy+%E8%84%9A%E8%B8%8F" target="_blank">🛒 淘宝搜 MKS Promenade脚踏</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>双面踩踏无需翻面</li>
+          <li>日系品质极佳</li>
+          <li>银色复古感强</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>价格高¥590</li>
+          <li>快拆偶尔松动需检查</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">大行原装快拆脚踏（三倍林加宽）</div>
+    <div class="product-price">¥100-150 <span>｜多家贴牌</span></div>
+    <div class="product-reason">151赞D7帖推荐，原厂适配</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=%E5%A4%A7%E8%A1%8C+DAHON+%E5%BF%AB%E6%8B%86%E8%84%9A%E8%B8%8F+%E9%93%B6%E8%89%B2" target="_blank">🛒 淘宝搜 大行原装脚踏</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>三培林顺滑</li>
+          <li>原厂适配</li>
+          <li>加宽稳定</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>多家贴牌品质参差</li>
+          <li>银色不够精致</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">维格 C280 铝合金复古脚踏（镂空·不可折叠）</div>
+    <div class="product-price">¥80-120 <span>｜复古镂空造型</span></div>
+    <div class="product-reason">复古镂空颜值高，但不可折叠</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=wellgo+C280+%E5%A4%8D%E5%8F%A4%E8%84%9A%E8%B8%8F+%E9%95%82%E7%A9%BA" target="_blank">🛒 淘宝搜 维格C280脚踏</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>复古镂空造型颜值高</li>
+          <li>铝合金质感好</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>不可折叠！影响D7折叠收纳</li>
+          <li>不推荐折叠车使用</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="suggestion">
+    <strong>💡 建议：</strong>维格M111银色（¥200-235，轻量+精致+快拆），预算有限选M079银色（¥120起）。不推荐C280镂空款因为不可折叠会影响D7收纳。
+  </div>
+</div>
+
+<!-- 6. 车前灯 -->
+<div class="section" id="frontlight">
+  <div class="section-header">
+    <div class="section-icon">💡</div>
+    <h2>6. 车前灯</h2>
+  </div>
+  <div class="need">需求：夜骑需要 · 照明够亮 · 充电方便</div>
+
+  <div class="product-card recommended">
+    <div class="badge budget">💰 性价比首选</div>
+    <div class="product-name">洛克兄弟 RHL1000 前灯</div>
+    <div class="product-price">¥100-138 <span>｜淘宝洛克兄弟旗舰店</span></div>
+    <div class="product-reason">知乎骑行推荐性价比之王，Type-C充电</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=%E6%B4%9B%E5%85%8B%E5%85%84%E5%BC%9F+RHL1000+%E5%89%8D%E7%81%AF" target="_blank">🛒 淘宝搜 洛克兄弟RHL1000</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>1000流明够用</li>
+          <li>Type-C充电方便</li>
+          <li>吊装适配折叠车</li>
+          <li>价格便宜</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>无德规切线，对向车可能眩目</li>
+          <li>低配款功能基础</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge premium">🏆 专业首选</div>
+    <div class="product-name">迈极炫 CBL1600 PRO 前灯</div>
+    <div class="product-price">¥339-499 <span>｜专业骑行灯</span></div>
+    <div class="product-reason">"年度最佳前灯"，德规截止线+IPX6防水</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=%E8%BF%88%E6%9E%81%E7%82%AB+CBL1600+PRO+%E5%89%8D%E7%81%AF" target="_blank">🛒 淘宝搜 迈极炫CBL1600</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>德规截止线不眩目</li>
+          <li>远近光调节</li>
+          <li>IPX6防水</li>
+          <li>1600流明超强</li>
+          <li>智能电量显示</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>价格偏高¥339+</li>
+          <li>重量略大</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">大行原装前灯</div>
+    <div class="product-price">¥80-120 <span>｜大行配件</span></div>
+    <div class="product-reason">原厂配套，快扣安装</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=%E5%A4%A7%E8%A1%8C+DAHON+%E5%89%8D%E7%81%AF" target="_blank">🛒 淘宝搜 大行原装前灯</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>4种模式</li>
+          <li>USB充电</li>
+          <li>快扣安装方便</li>
+          <li>原厂适配好</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>500流明偏弱</li>
+          <li>功能基础</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="suggestion">
+    <strong>💡 建议：</strong>日常通勤选洛克兄弟RHL1000（¥100-138），经常夜骑选迈极炫CBL1600 PRO（¥339-499德规更安全）。
+  </div>
+</div>
+
+<!-- 7. 头盔 -->
+<div class="section" id="helmet">
+  <div class="section-header">
+    <div class="section-icon">🪖</div>
+    <h2>7. 头盔</h2>
+  </div>
+  <div class="need">需求：复古 · 可爱 · 女生喜欢 · 根据喜爱挑选</div>
+
+  <div class="product-card recommended">
+    <div class="badge">⭐ 复古可爱首选</div>
+    <div class="product-name">比斯力(BEASLEY) N7 小盔体复古全盔</div>
+    <div class="product-price">¥300-500 <span>｜天猫比斯力旗舰店</span></div>
+    <div class="product-reason">天猫全盔热销TOP1，专为亚洲女性头型，显脸小出片</div>
+    <a class="buy-link" href="https://detail.tmall.com/item.htm?id=551828067664" target="_blank">🛒 天猫直达 比斯力头盔</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>小盔体显脸小（女生最爱）</li>
+          <li>尖嘴复古造型出片率极高</li>
+          <li>3C认证安全可靠</li>
+          <li>专为亚洲女性头型设计</li>
+          <li>配风镜/泡泡镜可选</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>全盔夏天偏热</li>
+          <li>¥300+不算便宜</li>
+          <li>约1050g稍重</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge budget">💰 轻便首选</div>
+    <div class="product-name">Liv(捷安特) X7 女款骑行头盔</div>
+    <div class="product-price">¥134-200 <span>｜京东/捷安特门店</span></div>
+    <div class="product-reason">专为女性头型设计，轻量性价比高</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=Liv+X7+%E5%A4%B4%E7%9B%94+%E5%A5%B3%E6%AC%BE" target="_blank">🛒 淘宝搜 Liv X7头盔</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>专为女性头型设计</li>
+          <li>一体成型轻量~260g</li>
+          <li>价格亲民</li>
+          <li>线条柔和搭配折叠车协调</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>颜色选择有限</li>
+          <li>偏运动风不够复古</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">迪卡侬 MOUR 骑行头盔</div>
+    <div class="product-price">¥149-199 <span>｜迪卡侬门店/官网</span></div>
+    <div class="product-reason">性价比之王，EN 1078认证</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=%E8%BF%AA%E5%8D%A1%E4%BE%AC+MOUR+%E5%A4%B4%E7%9B%94" target="_blank">🛒 淘宝搜 迪卡侬头盔</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>EN 1078认证安全可靠</li>
+          <li>9通风口透气</li>
+          <li>调节旋钮方便</li>
+          <li>便宜</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>造型偏运动无复古感</li>
+          <li>不够"可爱"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">洛克兄弟 磁吸风镜一体头盔</div>
+    <div class="product-price">¥150-280 <span>｜淘宝洛克兄弟旗舰店</span></div>
+    <div class="product-reason">磁吸风镜方便，轻量透气</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=%E6%B4%9B%E5%85%8B%E5%85%84%E5%BC%9F+%E7%A3%81%E5%90%B8%E9%A3%8E%E9%95%9C%E5%A4%B4%E7%9B%94" target="_blank">🛒 淘宝搜 洛克兄弟头盔</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>很轻~280g</li>
+          <li>磁吸风镜方便</li>
+          <li>22导风孔透气</li>
+          <li>不显头大</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>风镜偏小</li>
+          <li>运动风不够复古</li>
+          <li>近视用户不便</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="suggestion">
+    <strong>💡 建议：</strong>要复古可爱选比斯力N7（显脸小+拍照出片+¥300-500），要轻便透气选Liv X7女款（¥134-200）。头盔属于"根据自己喜爱挑选"的类别，建议带女朋友去实体店试戴最靠谱！
+  </div>
+</div>
+
+<!-- 8. 车尾灯 -->
+<div class="section" id="rearlight">
+  <div class="section-header">
+    <div class="section-icon">🔴</div>
+    <h2>8. 车尾灯（优先购买）</h2>
+  </div>
+  <div class="need">需求：红灯+ · TypeC充电 · 续航久 · ⚡优先购买</div>
+
+  <div class="product-card recommended">
+    <div class="badge">⭐ 你关注的款·首选</div>
+    <div class="product-name">洛克兄弟 Q1 MAX 七彩尾灯</div>
+    <div class="product-price">¥43-68 <span>｜淘宝洛克兄弟旗舰店</span></div>
+    <div class="product-reason">你之前关注的款，小红书70赞D7帖推荐，刹车感应+超便宜</div>
+    <a class="buy-link" href="https://detail.tmall.com/item.htm?id=955149161900" target="_blank">🛒 天猫直达 洛克兄弟尾灯</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>刹车感应灵敏，捏闸自动高亮爆闪</li>
+          <li>七彩模式炫酷醒目</li>
+          <li>USB充电续航久</li>
+          <li>价格便宜仅¥43起</li>
+          <li>轻量小巧</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>非纯Type-C口（USB）</li>
+          <li>底座防尘塞易丢</li>
+          <li>七彩模式可能过于花哨</li>
+          <li>续航80h为最低亮度模式</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge premium">✨ 续航升级</div>
+    <div class="product-name">洛克兄弟 Q5 智能刹车尾灯</div>
+    <div class="product-price">¥80-120 <span>｜淘宝洛克兄弟旗舰店</span></div>
+    <div class="product-reason">Q1升级款，刹车感应更灵敏+防水+续航更长</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=%E6%B4%9B%E5%85%8B%E5%85%84%E5%BC%9F+Q5+%E5%B0%BE%E7%81%AF+%E5%88%B9%E8%BD%A6" target="_blank">🛒 淘宝搜 洛克兄弟Q5尾灯</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>刹车感应反应更灵敏</li>
+          <li>防水性能好</li>
+          <li>续航更长</li>
+          <li>坐弓款/座管款两选择</li>
+          <li>磨砂质感简洁时尚</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>比Q1 MAX贵一倍</li>
+          <li>无七彩模式</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">迈极炫 RN300 尾灯</div>
+    <div class="product-price">¥60-80 <span>｜专业品牌</span></div>
+    <div class="product-reason">专业品牌，Type-C充电</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=%E8%BF%88%E6%9E%81%E7%82%AB+RN300+%E5%B0%BE%E7%81%AF" target="_blank">🛒 淘宝搜 迈极炫尾灯</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>Type-C充电</li>
+          <li>轻量</li>
+          <li>做工好</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>续航一般</li>
+          <li>无刹车感应</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-name">TUSUDO LD43 坐弓款尾灯</div>
+    <div class="product-price">¥50-70 <span>｜淘宝</span></div>
+    <div class="product-reason">400mAh长续航，常亮17h+</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=TUSUDO+LD43+%E5%B0%BE%E7%81%AF" target="_blank">🛒 淘宝搜 TUSUDO尾灯</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>坐弓款安装方便</li>
+          <li>刹车感应</li>
+          <li>常亮17h+续航久</li>
+          <li>性价比高</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>刹车感应可能过于灵敏</li>
+          <li>品牌知名度一般</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge budget">💰 最便宜</div>
+    <div class="product-name">nabaoduo 骨肉车尾灯</div>
+    <div class="product-price">¥14 <span>｜淘宝</span></div>
+    <div class="product-reason">151赞D7帖推荐最便宜方案</div>
+    <a class="buy-link" href="https://s.taobao.com/search?q=nabaoduo+%E8%BD%A6%E5%B0%BE%E7%81%AF" target="_blank">🛒 淘宝搜 骨肉车尾灯</a>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>优点</h4>
+        <ul>
+          <li>超便宜仅¥14</li>
+          <li>有灯就行</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>缺点</h4>
+        <ul>
+          <li>功能基础</li>
+          <li>续航短</li>
+          <li>无Type-C充电</li>
+          <li>无刹车感应</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="suggestion">
+    <strong>💡 建议：</strong>洛克兄弟Q1 MAX（¥43-68，刹车感应+便宜+你关注的款），加预算上Q5（¥80-120续航更久）。小红书还有90赞帖推荐的"大行410车尾灯12元改造方案"，极致省钱可以参考。
+  </div>
+</div>
+
+<!-- 9. 总预算 -->
+<div class="section" id="summary">
+  <div class="section-header">
+    <div class="section-icon">💰</div>
+    <h2>9. 总预算参考</h2>
+  </div>
+
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>配件</th>
+        <th>💸 经济方案</th>
+        <th>⭐ 推荐方案</th>
+        <th>🏆 高端方案</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>🔒 车锁</td>
+        <td>SUSEMSE ¥70</td>
+        <td>双锁组合 ¥170</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>🥤 水壶架</td>
+        <td>kolor ¥29</td>
+        <td>kolor ¥29</td>
+        <td>定制覆皮 ¥75</td>
+      </tr>
+      <tr>
+        <td>👜 车前包</td>
+        <td>三角包 ¥41</td>
+        <td>kuwayo ¥60</td>
+        <td>rhinnowalk ¥199</td>
+      </tr>
+      <tr>
+        <td>🪑 坐垫</td>
+        <td>大行原装 ¥80</td>
+        <td>维乐3226 ¥168</td>
+        <td>Brooks B17 ¥1,200</td>
+      </tr>
+      <tr>
+        <td>🦶 脚踏</td>
+        <td>维格M079 ¥120</td>
+        <td>维格M111 ¥200</td>
+        <td>MKS Promenade ¥590</td>
+      </tr>
+      <tr>
+        <td>💡 前灯</td>
+        <td>洛克兄弟RHL1000 ¥138</td>
+        <td>迈极炫CBL1600 ¥339</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>🪖 头盔</td>
+        <td>迪卡侬MOUR ¥149</td>
+        <td>Liv X7 ¥170</td>
+        <td>比斯力N7 ¥400</td>
+      </tr>
+      <tr>
+        <td>🔴 尾灯</td>
+        <td>洛克兄弟Q1 MAX ¥43</td>
+        <td>洛克兄弟Q5 ¥100</td>
+        <td>—</td>
+      </tr>
+      <tr class="total-row">
+        <td>💰 合计</td>
+        <td>≈ ¥670</td>
+        <td>≈ ¥1,236</td>
+        <td>≈ ¥2,500+</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 10. 配色方案 -->
+<div class="section" id="colors">
+  <div class="section-header">
+    <div class="section-icon">🎨</div>
+    <h2>10. D7复古英伦配色方案</h2>
+  </div>
+  
+  <div class="color-tip">
+    <h3>大行D7复古搭配核心原则：银色 + 棕色 = 英伦复古</h3>
+    <p style="color:#666; margin-top:8px;">银色配件（脚踏/水壶架/限位环）+ 棕色皮件（坐垫/把套/车包）= 统一复古感</p>
+    
+    <div class="color-palette">
+      <div class="color-swatch">
+        <div class="swatch" style="background: linear-gradient(135deg, #C0C0C0, #E8E8E8);"></div>
+        <div class="label">银色配件<br>脚踏·水壶架·限位环</div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch" style="background: linear-gradient(135deg, #8B4513, #CD853F);"></div>
+        <div class="label">棕色皮件<br>坐垫·把套·车包</div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch" style="background: #2C2C2C;"></div>
+        <div class="label">黑色电子<br>车灯·车锁</div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch" style="background: linear-gradient(135deg, #FAFAFA, #F5F5DC);"></div>
+        <div class="label">白色/米色<br>头盔·点缀</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="suggestion" style="margin-top: 20px;">
+    <strong>🎀 女友专属贴士：</strong>
+    <ul style="margin-top:8px; padding-left:16px; line-height:2;">
+      <li><strong>kuwayo</strong> 品牌在小红书骑行圈认可度极高，车锁/车包/气嘴/尾灯一条龙，风格统一</li>
+      <li>水壶架想更文艺可以找小红书 <strong>私信定制覆皮款</strong>（¥47-75），独一无二</li>
+      <li>头盔建议带女朋友 <strong>去实体店试戴</strong>，头盔属于"根据自己喜爱挑选"的类别</li>
+      <li>普利司通马蹄锁虽然可爱，但 <strong>太短绑不了柱子 + 可能影响折叠</strong>，不太推荐D7使用</li>
+      <li>所有锁都防不了液压剪，建议 <strong>双锁策略 + 震动报警器</strong></li>
+      <li>折叠车随时可以折叠带走，比上锁更安全，<strong>"眼锁"最靠谱</strong></li>
+    </ul>
+  </div>
+</div>
+
+<div class="note">
+  📌 数据来源：小红书热帖 + 骑行社区（77bike、美骑网、知乎、B站）+ 淘宝/京东商品评价<br>
+  ⚠️ 价格为搜索时的参考价，实际购买价格可能有波动，请以实际店铺价格为准<br>
+  🚲 祝骑行愉快！
+</div>
+
+</div>
+
+</body>
+</html>
